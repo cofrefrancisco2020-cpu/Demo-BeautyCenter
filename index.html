@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Demo funcional del panel interno Etapa 1 para Beauty Center Spa: agenda editable, solicitudes, profesionales y etapas comerciales."
+    />
+    <title>Demo Panel Interno | Beauty Center Spa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegación interna">
+        <a class="brand" href="#" aria-label="Beauty Center panel interno">
+          <img src="./assets/logo-beauty-center.jpg" alt="Logo Beauty Center Spa" />
+          <span>
+            <strong>Beauty Center</strong>
+            <small>Panel interno</small>
+          </span>
+        </a>
+
+        <nav class="side-nav" aria-label="Módulos del panel">
+          <p class="nav-group">Etapa 1 · Operación</p>
+          <button class="is-active" type="button" data-view="agenda">
+            <span class="nav-icon">A</span>
+            Agenda
+          </button>
+          <button type="button" data-view="solicitudes">
+            <span class="nav-icon">S</span>
+            Solicitudes
+          </button>
+          <button type="button" data-view="profesionales">
+            <span class="nav-icon">R</span>
+            Profesionales
+          </button>
+          <p class="nav-group">Etapa 2 · CRM</p>
+          <button type="button" data-view="pacientes">
+            <span class="nav-icon">P</span>
+            Pacientes
+          </button>
+          <p class="nav-group">Etapa 3 · Pagos</p>
+          <button type="button" data-view="pagos">
+            <span class="nav-icon">$</span>
+            Pagos
+          </button>
+          <p class="nav-group">Propuesta</p>
+          <button type="button" data-view="etapas">
+            <span class="nav-icon">E</span>
+            Etapas de venta
+          </button>
+          <button type="button" data-view="configuracion">
+            <span class="nav-icon">C</span>
+            Configuración
+          </button>
+        </nav>
+
+        <div class="sidebar-note">
+          <span>Demo funcional</span>
+          <strong>Agenda + administración</strong>
+          <p>Esta versión permite probar la operación básica antes de construir la plataforma real con login, base de datos y permisos.</p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" data-view-eyebrow>Etapa 1 · Demo operativa</p>
+            <h1 data-view-title>Agenda semanal centralizada</h1>
+            <p class="topbar-copy" data-view-copy>Crear, editar, reagendar y mover horas dentro de la agenda semanal.</p>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <span>Buscar</span>
+              <input data-search type="search" placeholder="Paciente, profesional o tratamiento" />
+            </label>
+            <button class="ghost-button" type="button" data-export>Exportar día</button>
+            <button class="primary-button" type="button" data-open-appointment>+ Nueva hora</button>
+          </div>
+        </header>
+
+        <section class="app-section is-active" data-view-panel="agenda">
+          <section class="metrics-grid" aria-label="Resumen del día">
+            <article>
+              <span>Horas semana</span>
+              <strong data-metric="appointments">0</strong>
+              <small data-metric-copy="appointments">Cargando agenda</small>
+            </article>
+            <article>
+              <span>Solicitudes pendientes</span>
+              <strong data-metric="requests">0</strong>
+              <small>Entradas desde web o registradas manualmente</small>
+            </article>
+            <article>
+              <span>Máquinas / boxes</span>
+              <strong data-metric="resources">3</strong>
+              <small data-metric-copy="resources">Trilaser, HIFU y box facial reservados esta semana</small>
+            </article>
+            <article>
+              <span>Pagos pendientes</span>
+              <strong data-metric="payments">0</strong>
+              <small data-metric-copy="payments">Citas esperando abono o confirmación</small>
+            </article>
+          </section>
+
+          <section class="dashboard-grid" aria-label="Panel de agenda">
+            <article class="calendar-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Agenda semanal</p>
+                  <h2 data-calendar-title>Semana del 5 al 11 de julio</h2>
+                </div>
+                <div class="segmented-control" aria-label="Vista de agenda">
+                  <button type="button" data-calendar-view="day">Día</button>
+                  <button class="is-selected" type="button" data-calendar-view="week">Semana</button>
+                  <button type="button" data-calendar-view="month">Mes</button>
+                </div>
+              </div>
+
+              <div class="professional-filter" aria-label="Filtrar por profesional" data-professional-filter>
+                <button class="is-selected" type="button" data-professional="all">Todos</button>
+                <button type="button" data-professional="javiera">Javiera</button>
+                <button type="button" data-professional="camila">Dra. Camila</button>
+                <button type="button" data-professional="natalia">Natalia</button>
+              </div>
+
+              <div class="schedule-wrap">
+                <div class="schedule-table" data-schedule role="table" aria-label="Agenda por profesional"></div>
+              </div>
+              <p class="helper-note">Haz clic en una hora para editarla, reagendarla, cambiar profesional, mover horario o actualizar estado.</p>
+            </article>
+
+            <aside class="requests-panel" aria-label="Solicitudes de pacientes">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Entrada web / manual</p>
+                  <h2>Solicitudes nuevas</h2>
+                </div>
+                <span class="badge" data-request-badge>0 pendientes</span>
+              </div>
+
+              <div class="request-list" data-request-list></div>
+              <div class="request-detail" data-request-detail></div>
+            </aside>
+          </section>
+
+          <section class="operations-grid" aria-label="Operación de etapa 1">
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Equipo</p>
+                  <h2>Profesionales</h2>
+                </div>
+              </div>
+              <div class="professional-list">
+                <div>
+                  <img src="./assets/e42d2a33a56741a3.jpg" alt="" />
+                  <span>
+                    <strong>Javiera</strong>
+                    <small>Agenda estética y evaluación</small>
+                  </span>
+                  <em>Activa</em>
+                </div>
+                <div>
+                  <img src="./assets/606c138e37c509c1.jpg" alt="" />
+                  <span>
+                    <strong>Dra. Camila</strong>
+                    <small>HIFU y tratamientos faciales</small>
+                  </span>
+                  <em>Activa</em>
+                </div>
+                <div>
+                  <img src="./assets/76ec89dc7a4bbe69.jpg" alt="" />
+                  <span>
+                    <strong>Natalia</strong>
+                    <small>Bienestar, sauna y masajes</small>
+                  </span>
+                  <em>Activa</em>
+                </div>
+              </div>
+            </article>
+
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Estados</p>
+                  <h2>Actualizar cita</h2>
+                </div>
+              </div>
+              <div class="status-controller">
+                <label>
+                  Cita
+                  <select data-status-appointment></select>
+                </label>
+                <div class="status-flow" data-status-actions>
+                  <button type="button" data-set-status="requested">Solicitada</button>
+                  <button type="button" data-set-status="confirmed">Confirmada</button>
+                  <button type="button" data-set-status="rescheduled">Reagendada</button>
+                  <button type="button" data-set-status="paid">Pagada</button>
+                  <button type="button" data-set-status="attended">Atendida</button>
+                  <button type="button" data-set-status="cancelled">Cancelada</button>
+                </div>
+              </div>
+              <p class="panel-copy">Esto permite que administración lleve cada hora por estado: solicitud, confirmación, reagendamiento, pago, atención o cancelación.</p>
+            </article>
+
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Recursos</p>
+                  <h2>Máquinas y boxes</h2>
+                </div>
+              </div>
+              <div class="resource-list" data-resource-list></div>
+              <p class="panel-copy">Haz clic en un recurso para bloquearlo o reservarlo por día y hora dentro de la agenda.</p>
+            </article>
+          </section>
+        </section>
+
+        <section class="app-section" data-view-panel="solicitudes">
+          <section class="content-grid">
+            <article class="operation-panel wide-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Solicitudes</p>
+                  <h2>Entrada de pacientes</h2>
+                </div>
+              </div>
+              <p class="panel-copy">Las solicitudes de la web pueden entrar automáticamente. Las que vienen desde Instagram o WhatsApp se registran manualmente para no perderlas.</p>
+              <div class="request-list large" data-request-list-full></div>
+            </article>
+
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Registro manual</p>
+                  <h2>Nueva solicitud</h2>
+                </div>
+              </div>
+              <form class="stacked-form" data-request-form>
+                <label>
+                  Paciente
+                  <input name="patient" type="text" placeholder="Nombre de la paciente" required />
+                </label>
+                <label>
+                  Tratamiento
+                  <select name="treatment">
+                    <option>Depilación Trilaser</option>
+                    <option>HIFU 12D facial</option>
+                    <option>Criolipólisis</option>
+                    <option>Hollywood Peeling</option>
+                    <option>Sauna + masaje</option>
+                  </select>
+                </label>
+                <label>
+                  Origen
+                  <select name="source">
+                    <option>Instagram</option>
+                    <option>WhatsApp</option>
+                    <option>Formulario web</option>
+                    <option>Teléfono</option>
+                  </select>
+                </label>
+                <label>
+                  Profesional
+                  <select name="professionalId" data-request-professional></select>
+                </label>
+                <label>
+                  Fecha
+                  <input name="date" type="date" value="2026-07-05" min="2026-07-05" max="2026-07-11" data-request-date />
+                </label>
+                <label>
+                  Hora disponible
+                  <select name="time" data-request-time></select>
+                </label>
+                <p class="form-hint" data-request-availability>Elige profesional y fecha para ver horarios disponibles.</p>
+                <button class="primary-button" type="submit">Guardar solicitud</button>
+              </form>
+            </article>
+          </section>
+        </section>
+
+        <section class="app-section" data-view-panel="pacientes">
+          <section class="crm-metrics" data-crm-metrics></section>
+
+          <section class="content-grid patient-workspace">
+            <article class="operation-panel wide-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Etapa 2 · CRM clínico</p>
+                  <h2>CRM clínico/comercial</h2>
+                </div>
+              </div>
+              <p class="panel-copy">Segmenta pacientes, revisa historial, detecta inactivas y prepara mensajes manuales para WhatsApp o correo sin integrar API.</p>
+              <div class="crm-tabs" data-patient-segments></div>
+              <p class="crm-segment-note" data-segment-summary></p>
+              <div class="patient-grid" data-patient-grid></div>
+            </article>
+            <article class="operation-panel patient-profile-panel" data-patient-profile>
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Ficha paciente</p>
+                  <h2>Selecciona una paciente</h2>
+                </div>
+              </div>
+              <p class="panel-copy">Aquí se mostrará el historial clínico y comercial de la paciente.</p>
+            </article>
+          </section>
+
+          <section class="operations-grid crm-action-grid">
+            <article class="operation-panel wide-panel" data-crm-followups></article>
+            <article class="operation-panel" data-crm-loyalty></article>
+            <article class="operation-panel" data-crm-campaigns></article>
+          </section>
+        </section>
+
+        <section class="app-section" data-view-panel="profesionales">
+          <section class="content-grid">
+            <article class="operation-panel wide-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Equipo interno</p>
+                  <h2>Profesionales y carga semanal</h2>
+                </div>
+              </div>
+              <div class="professional-cards" data-professional-cards></div>
+            </article>
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Equipo</p>
+                  <h2>Agregar o editar</h2>
+                </div>
+              </div>
+              <form class="stacked-form" data-professional-form>
+                <input name="id" type="hidden" />
+                <label>
+                  Nombre
+                  <input name="name" type="text" placeholder="Ej: Nueva profesional" required />
+                </label>
+                <label>
+                  Rol o especialidad
+                  <input name="role" type="text" placeholder="Ej: Limpieza facial y masajes" required />
+                </label>
+                <button class="primary-button" type="submit">Guardar profesional</button>
+                <button class="ghost-button" type="button" data-clear-professional-form>Limpiar formulario</button>
+              </form>
+              <p class="panel-copy">En la versión real, cada profesional puede tener disponibilidad, servicios permitidos y permisos de acceso.</p>
+            </article>
+          </section>
+        </section>
+
+        <section class="app-section" data-view-panel="pagos">
+          <section class="content-grid">
+            <article class="operation-panel wide-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Etapa 3</p>
+                  <h2>Pagos conectados a la agenda</h2>
+                </div>
+              </div>
+              <p class="panel-copy">Este módulo muestra dos formas de operar: una versión manual asistida para partir rápido y una versión con API para automatizar confirmaciones.</p>
+              <div class="payment-method-grid">
+                <article>
+                  <strong>Sin API · Manual asistido</strong>
+                  <p>La paciente llega desde la web o WhatsApp, queda como solicitud, administración revisa el pago o comprobante y luego agenda o marca pagado.</p>
+                  <div class="payment-flow">
+                    <span>Formulario web</span>
+                    <span>Solicitud pendiente</span>
+                    <span>Pago por WhatsApp/link</span>
+                    <span>Admin verifica</span>
+                    <span>Agenda confirmada</span>
+                  </div>
+                </article>
+                <article>
+                  <strong>Con API · Automatizado</strong>
+                  <p>El sistema crea el cobro ligado a una cita. Al pagar, el proveedor avisa al sistema y la cita cambia automáticamente a pagada.</p>
+                  <div class="payment-flow">
+                    <span>Cita pendiente</span>
+                    <span>Cobro API</span>
+                    <span>Pago paciente</span>
+                    <span>Confirmación automática</span>
+                    <span>Agenda pagada</span>
+                  </div>
+                </article>
+              </div>
+              <div class="payments-list" data-payments-list></div>
+            </article>
+
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Cuenta comercio</p>
+                  <h2>Lo que debe activar la clínica</h2>
+                </div>
+              </div>
+              <p class="panel-copy">La cuenta de pagos debe estar a nombre de Beauty Center. Nosotros no recibimos el dinero; solo conectamos la plataforma con las credenciales que entregue el proveedor.</p>
+              <div class="provider-list">
+                <a href="https://publico.transbank.cl/productos-y-servicios/soluciones-para-ventas-internet/webpay-plus" target="_blank" rel="noreferrer">
+                  <strong>Transbank Webpay Plus</strong>
+                  <span>Contratar Webpay y obtener credenciales de comercio.</span>
+                </a>
+                <a href="https://web.flow.cl/es-cl/link-de-pago" target="_blank" rel="noreferrer">
+                  <strong>Flow</strong>
+                  <span>Crear cuenta, links de pago y luego activar integración API.</span>
+                </a>
+                <a href="https://www.mercadopago.cl/developers/es/docs/checkout-pro/overview" target="_blank" rel="noreferrer">
+                  <strong>Mercado Pago Checkout Pro</strong>
+                  <span>Crear cuenta vendedor y credenciales para Checkout Pro.</span>
+                </a>
+              </div>
+            </article>
+          </section>
+
+          <section class="operations-grid">
+            <article class="operation-panel wide-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Sin API</p>
+                  <h2>Cómo se opera al inicio</h2>
+                </div>
+              </div>
+              <p class="panel-copy">Desde la página web la paciente puede enviar una solicitud que cae al panel. Si paga por link, transferencia o WhatsApp, administración confirma el pago y aprieta Agendar o Marcar pagado.</p>
+            </article>
+
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Con API</p>
+                  <h2>Qué se automatiza</h2>
+                </div>
+              </div>
+              <p class="panel-copy">El proveedor de pago avisa al sistema cuando la paciente paga. La cita queda pagada sin revisar comprobantes, siempre usando una cuenta comercio de Beauty Center.</p>
+            </article>
+          </section>
+        </section>
+
+        <section class="app-section" data-view-panel="etapas">
+          <section class="roadmap" aria-labelledby="roadmap-title">
+            <div class="roadmap-heading">
+              <div>
+                <p class="eyebrow">Ruta comercial</p>
+                <h2 id="roadmap-title">Cómo se desarrolla y vende por etapas</h2>
+              </div>
+              <p>La base técnica se prepara para crecer, pero cada módulo se entrega y se cobra cuando la clínica lo necesita.</p>
+            </div>
+
+            <div class="stage-grid">
+              <article class="stage-card is-current">
+                <div class="stage-topline">
+                  <span>01</span>
+                  <strong>Primera entrega</strong>
+                </div>
+                <h3>Agenda operativa</h3>
+                <p>Panel interno, solicitudes web/manuales, agenda por profesional, estados y control de máquinas o boxes.</p>
+                <ul>
+                  <li>Solicitud de hora desde la web</li>
+                  <li>Confirmación manual por administración</li>
+                  <li>Vista semanal por profesional y recurso</li>
+                  <li>Estados de atención claros</li>
+                </ul>
+                <div class="price-line">
+                  <span>Valor referencial</span>
+                  <strong>$260.000</strong>
+                </div>
+              </article>
+
+              <article class="stage-card">
+                <div class="stage-topline">
+                  <span>02</span>
+                  <strong>Mejora natural</strong>
+                </div>
+                <h3>CRM clínico</h3>
+                <p>Ficha de pacientes, historial estético, observaciones, seguimiento y base para permisos por rol.</p>
+                <ul>
+                  <li>Pacientes e historial</li>
+                  <li>Profesionales con acceso propio</li>
+                  <li>Boxes, salas y máquinas</li>
+                  <li>Observaciones internas</li>
+                </ul>
+                <div class="price-line">
+                  <span>Valor referencial</span>
+                  <strong>$300.000</strong>
+                </div>
+              </article>
+
+              <article class="stage-card">
+                <div class="stage-topline">
+                  <span>03</span>
+                  <strong>Administración</strong>
+                </div>
+                <h3>Pagos y gestión</h3>
+                <p>Flujo de pago manual asistido o integración API, pagos asociados a citas y resumen comercial.</p>
+                <ul>
+                  <li>Pagos ligados a una cita</li>
+                  <li>Flujo manual o API</li>
+                  <li>Dashboard comercial inicial</li>
+                  <li>Preparado para reportes</li>
+                </ul>
+                <div class="price-line">
+                  <span>Valor referencial</span>
+                  <strong>$230.000</strong>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="operations-grid">
+            <article class="operation-panel wide-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Pack recomendado</p>
+                  <h2>Inicio operativo sin API</h2>
+                </div>
+                <span class="price-pill">$520.000</span>
+              </div>
+              <p class="panel-copy">Incluye Etapa 1 completa, pacientes básicos, ficha simple e historial inicial. Los pagos funcionan de forma manual asistida: solicitud, comprobante o link externo, validación por administración y cita confirmada.</p>
+              <ul class="package-list">
+                <li>Agenda, solicitudes y profesionales</li>
+                <li>Ficha paciente básica e historial visible</li>
+                <li>Estados de cita y pago pendiente/pagado</li>
+                <li>Sin integración automática con proveedor de pago</li>
+              </ul>
+            </article>
+
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Pack conectado</p>
+                  <h2>Inicio operativo con API</h2>
+                </div>
+                <span class="price-pill">$690.000</span>
+              </div>
+              <p class="panel-copy">Incluye lo anterior y suma una primera integración con un proveedor de pago, siempre que la clínica tenga cuenta comercio y credenciales listas.</p>
+              <ul class="package-list">
+                <li>Un proveedor: Flow, Transbank o Mercado Pago</li>
+                <li>Cobro asociado a una cita</li>
+                <li>Confirmación automática de pago</li>
+                <li>Pruebas de pago y paso a producción</li>
+              </ul>
+            </article>
+
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Mensualidad</p>
+                  <h2>Soporte y mantención</h2>
+                </div>
+              </div>
+              <div class="support-plans">
+                <div>
+                  <span>Soporte básico</span>
+                  <strong>$50.000 / mes</strong>
+                  <p>Hosting, revisión mensual, respaldo básico y soporte por fallas.</p>
+                </div>
+                <div>
+                  <span>Mantención sistema</span>
+                  <strong>$80.000 / mes</strong>
+                  <p>Todo lo anterior más ajustes menores, monitoreo y acompañamiento operativo.</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="operation-panel wide-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Mejoras sugeridas</p>
+                  <h2>Implementaciones para una segunda conversación</h2>
+                </div>
+              </div>
+              <ul class="package-list">
+                <li>Reserva online con disponibilidad real por profesional, día, hora y máquina.</li>
+                <li>Recordatorios automáticos por WhatsApp o email para reducir ausencias.</li>
+                <li>Packs de sesiones: sesiones compradas, usadas, pendientes y próxima recomendación.</li>
+                <li>Reporte mensual de horas, tratamientos, pagos pendientes y recursos más usados.</li>
+              </ul>
+            </article>
+          </section>
+        </section>
+
+        <section class="app-section" data-view-panel="configuracion">
+          <section class="content-grid">
+            <article class="operation-panel wide-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Configuración</p>
+                  <h2>Reglas de agenda</h2>
+                </div>
+              </div>
+              <div class="settings-grid">
+                <label>
+                  Duración base
+                  <select>
+                    <option>60 minutos</option>
+                    <option>45 minutos</option>
+                    <option>30 minutos</option>
+                  </select>
+                </label>
+                <label>
+                  Confirmación
+                  <select>
+                    <option>Manual por administración</option>
+                    <option>Automática con pago</option>
+                  </select>
+                </label>
+                <label>
+                  Canal principal
+                  <select>
+                    <option>Instagram + web</option>
+                    <option>WhatsApp + web</option>
+                    <option>Solo formulario web</option>
+                  </select>
+                </label>
+              </div>
+            </article>
+            <article class="operation-panel">
+              <div class="panel-header compact">
+                <div>
+                  <p class="eyebrow">Versión real</p>
+                  <h2>Siguiente paso técnico</h2>
+                </div>
+              </div>
+              <p class="panel-copy">Conectar esta demo a Supabase para guardar citas, usuarios, pacientes y reglas de disponibilidad.</p>
+            </article>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="appointment-modal" data-appointment-modal>
+      <form data-appointment-form>
+        <input type="hidden" name="id" />
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow" data-modal-eyebrow>Agenda</p>
+            <h2 data-modal-title>Crear hora</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-modal aria-label="Cerrar">×</button>
+        </div>
+
+        <div class="modal-grid">
+          <label>
+            Paciente
+            <input name="patient" type="text" placeholder="Nombre de la paciente" required />
+          </label>
+          <label>
+            Tratamiento
+            <select name="treatment">
+              <option>Depilación Trilaser</option>
+              <option>HIFU 12D facial</option>
+              <option>Criolipólisis</option>
+              <option>Hollywood Peeling</option>
+              <option>Sauna + masaje</option>
+              <option>Limpieza facial</option>
+              <option>Evaluación corporal</option>
+              <option>Bloqueo recurso</option>
+            </select>
+          </label>
+          <label>
+            Profesional
+            <select name="professionalId" data-professional-select></select>
+          </label>
+          <label>
+            Día
+            <select name="day">
+              <option>Lunes</option>
+              <option>Martes</option>
+              <option>Miércoles</option>
+              <option>Jueves</option>
+              <option>Viernes</option>
+              <option>Sábado</option>
+            </select>
+          </label>
+          <label>
+            Hora
+            <select name="time">
+              <option>09:00</option>
+              <option>10:00</option>
+              <option>11:00</option>
+              <option>12:00</option>
+              <option>13:00</option>
+              <option>15:00</option>
+              <option>16:00</option>
+            </select>
+          </label>
+          <label>
+            Estado
+            <select name="status">
+              <option value="requested">Solicitada</option>
+              <option value="confirmed">Confirmada</option>
+              <option value="rescheduled">Reagendada</option>
+              <option value="paid">Pagada</option>
+              <option value="attended">Atendida</option>
+              <option value="cancelled">Cancelada</option>
+            </select>
+          </label>
+          <label>
+            Recurso
+            <select name="resource">
+              <option>Máquina Trilaser</option>
+              <option>HIFU 12D</option>
+              <option>Box facial</option>
+              <option>Box corporal</option>
+              <option>Sauna</option>
+              <option>Sin recurso</option>
+            </select>
+          </label>
+          <label>
+            Origen
+            <select name="source">
+              <option>Formulario web</option>
+              <option>Instagram</option>
+              <option>WhatsApp</option>
+              <option>Teléfono</option>
+              <option>Manual interno</option>
+            </select>
+          </label>
+          <label>
+            Observación
+            <input name="note" type="text" placeholder="Ej: enviar link de pago" />
+          </label>
+        </div>
+
+        <div class="detail-actions modal-actions">
+          <button class="primary-button" type="submit">Guardar cambios</button>
+          <button class="ghost-button" type="button" data-close-modal>Cancelar</button>
+          <button class="danger-button" type="button" data-delete-appointment>Eliminar hora</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>
